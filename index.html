@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PickupNow · CS 4720 Final Project</title>
+<meta name="description" content="PickupNow: find a pickup game near you and join it in two taps. CS 4720 Fall 2026 final project.">
+<style>
+  :root {
+    --green: #1E6B3C; --green-light: #A6F2B8; --bg: #F6FBF4; --card: #E9EFE7;
+    --text: #171D18; --muted: #4A564C; --line: #D5DDD3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--green); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--green); color: #fff; padding: 56px 0 44px; }
+  header h1 { margin: 0; font-size: 44px; letter-spacing: -0.5px; }
+  header p { margin: 8px 0 0; font-size: 20px; opacity: 0.92; }
+  header .meta { font-size: 15px; opacity: 0.8; margin-top: 16px; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 1; }
+  nav .wrap { display: flex; gap: 22px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; }
+  nav a { text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 28px; margin: 0 0 16px; }
+  h3 { margin: 0 0 4px; font-size: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border-radius: 16px; padding: 18px 20px; }
+  .card p { margin: 6px 0 0; color: var(--muted); }
+  .xp { display: inline-block; background: var(--green-light); color: #00210E; border-radius: 999px;
+        padding: 1px 10px; font-size: 13px; font-weight: 700; }
+  .button { display: inline-block; background: var(--green); color: #fff; text-decoration: none;
+            border-radius: 999px; padding: 10px 22px; font-weight: 600; margin: 4px 8px 4px 0; }
+  .button.outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+  .post { border-left: 4px solid var(--green); background: #fff; border-radius: 0 16px 16px 0;
+          padding: 18px 22px; margin-bottom: 18px; }
+  .post .date { color: var(--green); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .post ul { margin: 8px 0 0; padding-left: 20px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 16px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .slides li { margin-bottom: 8px; }
+  footer { margin-top: 48px; padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>PickupNow</h1>
+    <p>Find a pickup game near you and join it in two taps.</p>
+    <div class="meta">CS 4720 Fall 2026 Final Project · Danny Zhang (solo) · Android, Kotlin, Jetpack Compose, Firebase</div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#idea">Idea</a>
+    <a href="#slides">Slides</a>
+    <a href="#team">Team</a>
+    <a href="#blog">Blog</a>
+    <a href="#screenshots">Screenshots</a>
+    <a href="#download">Download</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="idea">
+  <h2>The idea</h2>
+  <p>It's often hard to find enough people for sports that need a group. PickupNow lets students see open
+  pickup games on a map, join one, talk with the other players, and check the weather before they go.
+  Anyone can host a game by picking a sport, a time and a spot on the map.</p>
+  <div class="cards">
+    <div class="card"><h3>See games on a map</h3><span class="xp">GPS · 25 XP</span>
+      <p>Open games show as pins, with your distance to each. Hosts drop a pin or use their current location.</p></div>
+    <div class="card"><h3>Chat with the players</h3><span class="xp">Messaging · 25 XP</span>
+      <p>Every game has its own live group chat, visible only to that game's players.</p></div>
+    <div class="card"><h3>Check the weather</h3><span class="xp">External API · 20 XP</span>
+      <p>Each game shows the Open-Meteo forecast for its start time and place.</p></div>
+  </div>
+  <p>Four screens: <b>Login</b>, <b>Nearby Games</b> (map and list), <b>Game Detail</b> (join or leave, forecast, chat)
+  and <b>Host a Game</b>. All data lives in Cloud Firestore and is protected by real security rules.</p>
+</section>
+
+<section id="slides">
+  <h2>Slides</h2>
+  <ul class="slides">
+    <li><b>Pitch</b> (Oct 27): <a href="slides/pitch.pptx">download</a> ·
+      <a href="https://view.officeapps.live.com/op/view.aspx?src=https://zhang-dny.github.io/pickupnow-site/slides/pitch.pptx">view online</a></li>
+    <li><b>Show &amp; Tell 1</b> (week of Nov 9): <a href="slides/show-and-tell-1.pptx">download</a> ·
+      <a href="https://view.officeapps.live.com/op/view.aspx?src=https://zhang-dny.github.io/pickupnow-site/slides/show-and-tell-1.pptx">view online</a></li>
+    <li><b>Show &amp; Tell 2</b> (Nov 19): <a href="slides/show-and-tell-2.pptx">download</a> ·
+      <a href="https://view.officeapps.live.com/op/view.aspx?src=https://zhang-dny.github.io/pickupnow-site/slides/show-and-tell-2.pptx">view online</a></li>
+  </ul>
+</section>
+
+<section id="team">
+  <h2>Team and who did what</h2>
+  <p><b>Danny Zhang (solo): everything.</b> Design and wireframes, the Compose UI, Firebase Auth,
+  Firestore and its security rules, the GPS map, group chat, the weather API, testing, the README and this page.</p>
+</section>
+
+<section id="blog">
+  <h2>Project blog</h2>
+
+  <div class="post">
+    <div class="date">Dec 8 · Demo Day and final submission</div>
+    <h3>Everything is in</h3>
+    <p>All three proposed features (map, chat, weather) work on real Firebase data. The last stretch was polish:</p>
+    <ul>
+      <li>A field-green theme in light and dark mode, a new app icon, and sport icons on every game card.</li>
+      <li>Feedback on every action: snackbars, a light vibration, and confirm dialogs before leaving or cancelling a game.</li>
+      <li>The chat became its own scrolling card inside the game page.</li>
+      <li>Typed text now survives even when Android kills the app in the background.</li>
+      <li>77 automated tests check the security rules against the Firestore emulator.</li>
+    </ul>
+  </div>
+
+  <div class="post">
+    <div class="date">Dec 5 to 7 · Building the features</div>
+    <h3>Join, map, chat, weather</h3>
+    <ul>
+      <li><b>Game Detail</b> with join and leave. Both run as Firestore transactions, and the rules allow you to
+        add or remove only yourself, so two people can't take the last spot.</li>
+      <li>The host can <b>cancel</b> a game; it leaves the list and its chat closes.</li>
+      <li>A real <b>date and time picker</b> replaced the free-text time, and the list is now ordered by start time.</li>
+      <li>The <b>map</b>: pins for every game, distance on each card, and pin dropping when hosting.</li>
+      <li><b>Group chat</b> per game and the <b>Open-Meteo forecast</b> on each game.</li>
+    </ul>
+  </div>
+
+  <div class="post">
+    <div class="date">Nov 19 · Show &amp; Tell 2</div>
+    <h3>First working build</h3>
+    <p>Demoed live from an installable APK, with everything coming from Firestore:</p>
+    <ul>
+      <li>Sign up, sign in and sign out with email and password.</li>
+      <li>Host a Game, checked in the app and again by the security rules.</li>
+      <li>A live games list: a game posted on one phone shows up on another in about a second.</li>
+      <li>Nothing typed is lost on rotation, the Home button or switching apps.</li>
+    </ul>
+    <p>Changes from the design: sports are picked with chips (and "Other" was added), and profiles don't
+    store email, because every signed-in user can read them.</p>
+  </div>
+
+  <div class="post">
+    <div class="date">Week of Nov 9 · Show &amp; Tell 1</div>
+    <h3>Design</h3>
+    <p>Wireframes for all four screens, the user flow (three taps from sign-in to joined), the three Firestore
+    collections (<code>users</code>, <code>games</code>, <code>games/{id}/messages</code>), a security-rule plan for
+    each one, and the milestones to Demo Day. Proposed features: GPS map, messaging and Open-Meteo, 70 XP in total.</p>
+  </div>
+
+  <div class="post">
+    <div class="date">Oct 27 · Pitch</div>
+    <h3>The idea</h3>
+    <p>PickupNow: find a pickup game near you and join it in two taps. Four screens, three features
+    (map, chat, weather), built solo in this order: login and rules first, then games and the map, then chat,
+    then weather and polish.</p>
+  </div>
+</section>
+
+<section id="screenshots">
+  <h2>Final screenshots</h2>
+  <div class="shots">
+    <figure><img src="images/login.png" alt="Login screen"><figcaption>Login</figcaption></figure>
+    <figure><img src="images/nearby-games.png" alt="Nearby Games with map pins and game cards"><figcaption>Nearby Games</figcaption></figure>
+    <figure><img src="images/game-detail.png" alt="Game Detail with forecast and map"><figcaption>Game Detail</figcaption></figure>
+    <figure><img src="images/chat.png" alt="Group chat between two players"><figcaption>Group chat</figcaption></figure>
+    <figure><img src="images/host-game.png" alt="Host a Game form with map pin"><figcaption>Host a Game</figcaption></figure>
+    <figure><img src="images/dark-mode.png" alt="Nearby Games in dark mode"><figcaption>Dark mode</figcaption></figure>
+  </div>
+</section>
+
+<section id="download">
+  <h2>Try it</h2>
+  <p>Android 8.0 or newer. If the phone blocks the install, allow "Install unknown apps" for the app you opened it from.</p>
+  <a class="button" href="PickupNow.apk">Download the APK</a>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">PickupNow · CS 4720 Fall 2026 · Danny Zhang. Weather data by Open-Meteo. Maps by Google.</div>
+</footer>
+
+</body>
+</html>
